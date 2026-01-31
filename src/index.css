@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 32 100% 93%;
+    --foreground: 0 0% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+
+    --primary: 0 99% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 8 100% 80%;
+    --secondary-foreground: 0 0% 20%;
+
+    --muted: 32 100% 88%;
+    --muted-foreground: 0 0% 50%;
+
+    --accent: 0 100% 75%;
+    --accent-foreground: 0 0% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 66% 44%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 100% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --border: 32 100% 90%;
+    --input: 32 100% 92%;
+    --ring: 0 99% 62%;
+
+    --radius: 0.5rem;
+
+    /* Warm Coral-Peach Gradient Theme */
+    --gradient-primary: linear-gradient(135deg, hsl(0, 99%, 62%) 0%, hsl(0, 100%, 75%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(0, 99%, 62%) 0%, hsl(8, 100%, 80%) 100%);
+    --gradient-background: linear-gradient(135deg, hsl(32, 100%, 93%) 0%, hsl(8, 100%, 90%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(0, 100%, 75%) 0%, hsl(32, 100% 85%) 100%);
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+    --shadow-elevated: 0 10px 15px -3px rgb(0 0 0 / 0.12), 0 4px 6px -4px rgb(0 0 0 / 0.12);
+    --shadow-notice: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  .dark {
+    --background: 0 0% 12%;
+    --foreground: 32 100% 93%;
+
+    --card: 0 0% 15%;
+    --card-foreground: 32 100% 93%;
+
+    --popover: 0 0% 15%;
+    --popover-foreground: 32 100% 93%;
+
+    --primary: 0 99% 65%;
+    --primary-foreground: 0 0% 12%;
+
+    --secondary: 8 100% 80%;
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 0 0% 28%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 0 100% 75%;
+    --accent-foreground: 0 0% 12%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 12%;
+
+    --border: 0 0% 22%;
+    --input: 0 0% 20%;
+    --ring: 0 99% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--gradient-background);
+    min-height: 100vh;
+  }
+  
+  html, body, #root {
+    background: var(--gradient-background);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .auth-container {
+    @apply min-h-screen flex items-center justify-center px-4;
+    background: linear-gradient(180deg, hsl(32, 100%, 93%) 0%, hsl(8, 100%, 90%) 50%, hsl(0, 100%, 88%) 100%);
+  }
+
+  .auth-card {
+    @apply w-full max-w-md bg-card rounded-xl p-8;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .notice-card {
+    @apply bg-card rounded-lg p-5 transition-all duration-200 hover:translate-y-[-2px];
+    box-shadow: var(--shadow-notice);
+  }
+
+  .notice-card:hover {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .priority-high {
+    @apply border-l-4 border-l-destructive;
+  }
+
+  .priority-medium {
+    @apply border-l-4 border-l-warning;
+  }
+
+  .priority-low {
+    @apply border-l-4 border-l-success;
+  }
+
+  .btn-primary-gradient {
+    background: var(--gradient-primary);
+    @apply text-primary-foreground font-medium py-2.5 px-4 rounded-lg transition-all duration-200;
+  }
+
+  .btn-primary-gradient:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+
+  .page-header {
+    background: var(--gradient-hero);
+    @apply text-white py-6 px-6 rounded-xl mb-6;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 border border-input rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all;
+  }
+
+  .label-text {
+    @apply block text-sm font-medium text-foreground mb-1.5;
+  }
+
+  .error-text {
+    @apply text-sm text-destructive mt-1;
+  }
+
+  .category-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .category-general {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .category-academic {
+    @apply bg-success/10 text-success;
+  }
+
+  .category-event {
+    @apply bg-warning/10 text-warning;
+  }
+
+  .category-urgent {
+    @apply bg-destructive/10 text-destructive;
+  }
+}
